@@ -148,6 +148,7 @@
     .form-row { margin-bottom: 13px; }
     .form-row label { display: block; font-size: 13px; font-weight: 700; color: #334155; margin-bottom: 5px; }
     .form-input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-family: inherit; outline: none; }
+    .form-input:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); }
     .btn-submit { width: 100%; padding: 13px; background: #0f172a; color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 8px; }
 
     .page-footer { text-align: center; padding: 24px 0 40px; font-size: 13px; color: #94a3b8; }
@@ -174,7 +175,7 @@
     </div>
   </header>
 
-  <!-- 관리자 로그인 시에만 노출되는 상단 제어 바 -->
+  <!-- 관리자 로그인 시 제어 바 -->
   <div class="admin-bar" id="adminBar">
     <div class="admin-bar-inner">
       <div>⚙️ <strong>관리자 모드 활성화</strong> (공고별 상태 변경 및 고품질 신규 공고 추가 가능)</div>
@@ -188,9 +189,7 @@
 
   <main class="main-wrap" id="cardContainer">
 
-    <!-- ========================================================
-         PAGE 1: 곡성몰 기획전 홍보
-         ======================================================== -->
+    <!-- PAGE 1: 곡성몰 -->
     <article class="recruit-card" id="card-gokseong">
       <div class="card-admin-ctrl">
         <span>상태 설정:</span>
@@ -256,9 +255,7 @@
     </article>
 
 
-    <!-- ========================================================
-         PAGE 2: 순천 상권활성화 글로컬 야시장
-         ======================================================== -->
+    <!-- PAGE 2: 순천 상권활성화 야시장 -->
     <article class="recruit-card" id="card-suncheon">
       <div class="card-admin-ctrl">
         <span>상태 설정:</span>
@@ -326,7 +323,9 @@
     <span class="secret-trigger" id="secretTrigger">© 2026 Influencer Recruitment Management Platform.</span>
   </footer>
 
-  <!-- 모달 1: 지원서 제출 -->
+  <!-- ========================================================
+       모달 1: 지원서 제출 (숫자 전용 검증 & 자동 하이픈 탑재)
+       ======================================================== -->
   <div id="applyModal" class="modal-backdrop">
     <div class="modal-box">
       <button class="btn-close" onclick="closeModal('applyModal')">&times;</button>
@@ -339,10 +338,36 @@
             <option value="순천 글로컬 야시장 취재 (9인)">[순천 상권활성화] 글로컬 야시장 현장 취재 (9/18)</option>
           </select>
         </div>
-        <div class="form-row"><label>활동명 / 성함 *</label><input type="text" id="app_name" class="form-input" required placeholder="홍길동"></div>
-        <div class="form-row"><label>연락처 *</label><input type="tel" id="app_phone" class="form-input" required placeholder="010-0000-0000"></div>
-        <div class="form-row"><label>네이버 블로그 URL *</label><input type="url" id="app_blog" class="form-input" required placeholder="https://blog.naver.com/id"></div>
-        <div class="form-row"><label>일 평균 방문자 수 *</label><input type="text" id="app_visitors" class="form-input" required placeholder="예: 2,500명"></div>
+        
+        <div class="form-row">
+          <label>활동명 / 성함 *</label>
+          <input type="text" id="app_name" class="form-input" required placeholder="홍길동">
+        </div>
+
+        <!-- 연락처: 숫자만 입력 가능 + 자동 하이픈 + 모바일 숫자 패드 -->
+        <div class="form-row">
+          <label>연락처 (숫자만 입력) *</label>
+          <input type="tel" id="app_phone" class="form-input" required 
+                 placeholder="01012345678 (숫자만 입력 시 자동 변환)" 
+                 inputmode="numeric" 
+                 maxlength="13" 
+                 oninput="formatPhoneNumber(this)">
+        </div>
+
+        <div class="form-row">
+          <label>네이버 블로그 URL *</label>
+          <input type="url" id="app_blog" class="form-input" required placeholder="https://blog.naver.com/id">
+        </div>
+
+        <!-- 일 방문자 수: 오직 숫자만 입력 가능 + 모바일 숫자 패드 -->
+        <div class="form-row">
+          <label>일 평균 방문자 수 (숫자만 입력) *</label>
+          <input type="text" id="app_visitors" class="form-input" required 
+                 placeholder="예: 2500" 
+                 inputmode="numeric" 
+                 oninput="formatVisitorsOnly(this)">
+        </div>
+
         <div class="form-row">
           <label>정산 방식 *</label>
           <select id="app_tax" class="form-input" required>
@@ -350,7 +375,12 @@
             <option value="사업자 (세금계산서)">사업자등록 (세금계산서 협의 필요)</option>
           </select>
         </div>
-        <div class="form-row"><label>기타 메모</label><input type="text" id="app_memo" class="form-input" placeholder="전문 분야(푸드, 여행 등) 기재 가능"></div>
+
+        <div class="form-row">
+          <label>기타 메모</label>
+          <input type="text" id="app_memo" class="form-input" placeholder="전문 분야(푸드, 여행 등) 기재 가능">
+        </div>
+
         <button type="submit" id="btnSubmitApp" class="btn-submit">지원서 제출하기</button>
       </form>
     </div>
@@ -415,21 +445,42 @@
   </div>
 
   <script>
-    // 갱신해주신 최신 구글 배포 Web App URL
+    // 연결된 구글 배포 Web App URL
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz_dyOv5DIA4Ja85VepeLpu1hwniikE-XsILhpbj1N8Gp5yRNFu63rQoGlzcnYWwhFK/exec";
 
-    // 1. 페이지 로드 시 상태 동기화 & 영구 저장된 사용자 추가 공고 렌더링
+    /* ========================================================
+       [핵심 개선] 연락처 & 방문자 수 숫자 전용 제어 함수
+       ======================================================== */
+    // 1. 연락처: 문자/특수문자 즉시 삭제 + 010-0000-0000 자동 하이픈
+    function formatPhoneNumber(input) {
+      let val = input.value.replace(/[^0-9]/g, ''); // 숫자 외 문자 완전 제거
+      if (val.length > 11) val = val.substring(0, 11);
+
+      if (val.length > 7) {
+        input.value = val.replace(/(\d{3})(\d{4})(\d{4})/, '$1-$2-$3');
+      } else if (val.length > 3) {
+        input.value = val.replace(/(\d{3})(\d{1,4})/, '$1-$2');
+      } else {
+        input.value = val;
+      }
+    }
+
+    // 2. 방문자 수: 오직 숫자만 입력 (한글, 영문, 콤마 등 일체 차단)
+    function formatVisitorsOnly(input) {
+      input.value = input.value.replace(/[^0-9]/g, '');
+    }
+
+    /* ========================================================
+       페이지 로드 및 관리자 모드 제어
+       ======================================================== */
     window.addEventListener('DOMContentLoaded', async () => {
-      // 로컬스토리지에 저장된 커스텀 공고 복원
       loadSavedCustomCards();
 
-      // ?admin=true 감지 시 관리자 로그인 실행
       const urlParams = new URLSearchParams(window.location.search);
       if (urlParams.get('admin') === 'true' || urlParams.get('admin') === '1') {
         promptAdminLogin();
       }
 
-      // 서버에서 최신 상태 불러오기
       try {
         const res = await fetch(GOOGLE_SCRIPT_URL);
         const statusData = await res.json();
@@ -441,7 +492,7 @@
       }
     });
 
-    // 2. 카피라이트 5회 클릭 시 관리자 로그인 (비밀 진입로)
+    // 카피라이트 5회 클릭 시 비밀 관리자 로그인
     let clickCount = 0;
     let clickTimer = null;
     document.getElementById('secretTrigger').addEventListener('click', () => {
@@ -454,7 +505,7 @@
       clickTimer = setTimeout(() => { clickCount = 0; }, 2000);
     });
 
-    // 3. 서버 비밀번호 검증 (Apps Script의 4829 검증)
+    // 구글 서버 비밀번호(4829) 대조 검증
     async function promptAdminLogin() {
       const pwd = prompt("관리자 비밀번호를 입력해 주세요:");
       if (!pwd) return;
@@ -485,7 +536,7 @@
       alert("관리자 모드에서 로그아웃되었습니다.");
     }
 
-    // 4. 공고 상태 저장 및 적용
+    // 상태 저장 및 반영
     async function saveStatus(cardId, newStatus) {
       applyStatusToDOM(cardId, newStatus);
       try {
@@ -523,7 +574,6 @@
       }
     }
 
-    // 5. 템플릿 유형 변경 시 안내 문구 자동 전환
     function switchTemplateFields(type) {
       const boxInput = document.getElementById('m_box_text');
       if (type === 'delivery') {
@@ -533,7 +583,7 @@
       }
     }
 
-    // 6. [고품질 신규 공고 등록] 완벽한 카드 렌더링 & 로컬스토리지 영구 보관
+    // 신규 공고 등록
     function handleCreateNotice(e) {
       e.preventDefault();
 
@@ -557,10 +607,8 @@
         id: newId, type, agency, theme, title, desc, schedule, deadline, headcount, qual, mission, boxText, rewardNum, rewardDesc
       };
 
-      // 화면에 카드 생성
       renderNoticeCard(noticeData);
 
-      // 브라우저에 영구 저장 (새로고침해도 보존)
       const existing = JSON.parse(localStorage.getItem('jn_recruits_custom_cards') || '[]');
       existing.push(noticeData);
       localStorage.setItem('jn_recruits_custom_cards', JSON.stringify(existing));
@@ -569,7 +617,6 @@
       alert("고품질 공고 카드가 성공적으로 등록되었습니다!");
     }
 
-    // 완성형 카드 렌더링 함수
     function renderNoticeCard(d) {
       let extraBoxHTML = '';
       let scheduleLabel = (d.type === 'visit') ? '행사 일시' : '발행 기한';
@@ -660,7 +707,6 @@
 
       document.getElementById('cardContainer').insertAdjacentHTML('beforeend', cardHTML);
 
-      // 상단 탭 추가
       const newTabBtn = document.createElement('button');
       newTabBtn.className = 'tab-btn';
       newTabBtn.id = 'tab-' + d.id;
@@ -668,7 +714,6 @@
       newTabBtn.onclick = () => filterCard(d.id);
       document.getElementById('tabList').appendChild(newTabBtn);
 
-      // 접수 폼 드롭다운 추가
       const opt = document.createElement('option');
       opt.value = d.title;
       opt.innerText = d.title;
@@ -676,13 +721,11 @@
       document.getElementById('app_project').appendChild(opt);
     }
 
-    // 로컬스토리지 복원
     function loadSavedCustomCards() {
       const saved = JSON.parse(localStorage.getItem('jn_recruits_custom_cards') || '[]');
       saved.forEach(cardData => renderNoticeCard(cardData));
     }
 
-    // 공고 삭제 기능
     function deleteCustomCard(cardId) {
       if (!confirm("이 공고를 정말 삭제하시겠습니까?")) return;
       document.getElementById(cardId)?.remove();
@@ -695,7 +738,7 @@
       alert("공고가 삭제되었습니다.");
     }
 
-    // 7. 지원서 구글 시트 전송
+    // 지원서 접수 제출 처리
     async function handleApplySubmit(e) {
       e.preventDefault();
       const btn = document.getElementById('btnSubmitApp');
@@ -729,7 +772,7 @@
       }
     }
 
-    // 필터 및 모달 유틸
+    // 유틸리티
     function filterCard(cardId) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       event.target.classList.add('active');
