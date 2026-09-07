@@ -23,7 +23,7 @@
       line-height: 1.6;
     }
 
-    /* 상단 네비게이션 */
+    /* 상단 고정 네비게이션 */
     .top-bar {
       position: sticky; top: 0; z-index: 100;
       background: rgba(255, 255, 255, 0.95);
@@ -50,7 +50,7 @@
       cursor: pointer; border: none; background: #dc2626; color: #ffffff;
     }
 
-    /* 관리자 툴바 */
+    /* 관리자 툴바 (로그인 시에만 노출) */
     .admin-bar {
       display: none; background: #2e1065; color: #fff; padding: 10px 20px; font-size: 13px;
     }
@@ -63,7 +63,7 @@
 
     .main-wrap { max-width: 920px; margin: 30px auto 60px; padding: 0 16px; }
 
-    /* 카드 디자인 */
+    /* 포스터 카드 */
     .recruit-card {
       background: #ffffff; border-radius: 20px;
       box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.03);
@@ -77,7 +77,7 @@
       padding: 10px 24px; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 700;
     }
 
-    /* 테마별 배너 */
+    /* 헤더 테마 배너 */
     .hero-banner { padding: 40px 36px; color: #ffffff; position: relative; }
     .theme-green { background: linear-gradient(135deg, #14532d 0%, #15803d 100%); }
     .theme-navy { background: linear-gradient(135deg, #090d16 0%, #1e1b4b 60%, #312e81 100%); }
@@ -97,7 +97,7 @@
     .hero-title { font-size: 27px; font-weight: 800; line-height: 1.3; margin-bottom: 8px; letter-spacing: -0.02em; }
     .hero-desc { font-size: 14.5px; opacity: 0.9; }
 
-    /* 본문 구조 */
+    /* 본문 레이아웃 */
     .card-body { padding: 36px; }
     .content-block { margin-bottom: 30px; }
     .block-header { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
@@ -133,7 +133,7 @@
     .bottom-info-list li { position: relative; padding-left: 14px; margin-bottom: 3px; }
     .bottom-info-list li::before { content: "•"; position: absolute; left: 2px; color: #94a3b8; }
 
-    /* 카드 푸터 */
+    /* 하단 액션 버튼 */
     .card-footer-actions { display: flex; gap: 10px; margin-top: 24px; padding-top: 20px; border-top: 1px solid #f1f5f9; }
     .btn-sub { flex: 1; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 13.5px; cursor: pointer; }
     .btn-card-apply { flex: 2; padding: 12px; border-radius: 10px; border: none; background: #0f172a; color: #fff; font-size: 14px; font-weight: 800; cursor: pointer; }
@@ -149,7 +149,15 @@
     .form-row label { display: block; font-size: 13px; font-weight: 700; color: #334155; margin-bottom: 5px; }
     .form-input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-family: inherit; outline: none; }
     .form-input:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); }
-    .btn-submit { width: 100%; padding: 13px; background: #0f172a; color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 8px; }
+    
+    /* 법적 동의 체크박스 */
+    .consent-box {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; margin: 16px 0 10px; font-size: 12.5px; color: #475569;
+    }
+    .consent-label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; font-weight: 600; color: #1e293b; }
+    .consent-label input { margin-top: 3px; cursor: pointer; }
+
+    .btn-submit { width: 100%; padding: 13px; background: #0f172a; color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 6px; }
 
     .page-footer { text-align: center; padding: 24px 0 40px; font-size: 13px; color: #94a3b8; }
     .secret-trigger { cursor: default; user-select: none; }
@@ -178,7 +186,7 @@
   <!-- 관리자 로그인 시 제어 바 -->
   <div class="admin-bar" id="adminBar">
     <div class="admin-bar-inner">
-      <div>⚙️ <strong>관리자 모드 활성화</strong> (공고별 상태 변경 및 고품질 신규 공고 추가 가능)</div>
+      <div>⚙️ <strong>관리자 모드 활성화</strong> (마감 시 구글 시트 탭 이름도 '[완료]'로 실시간 자동 변경됩니다)</div>
       <div style="display: flex; gap: 8px;">
         <button class="btn-adm" style="background:#a855f7; color:#fff;" onclick="openNewNoticeModal()">+ 고품질 신규 공고 등록</button>
         <a href="https://docs.google.com/spreadsheets" target="_blank" class="btn-adm" style="background:#10b981; color:#fff; text-decoration:none;">📊 구글 시트 접수대장</a>
@@ -190,10 +198,10 @@
   <main class="main-wrap" id="cardContainer">
 
     <!-- PAGE 1: 곡성몰 -->
-    <article class="recruit-card" id="card-gokseong">
+    <article class="recruit-card" id="card-gokseong" data-project="곡성몰 (6인)">
       <div class="card-admin-ctrl">
         <span>상태 설정:</span>
-        <select class="form-input" style="width: 140px; padding: 4px 8px;" onchange="saveStatus('card-gokseong', this.value)">
+        <select class="form-input" style="width: 140px; padding: 4px 8px;" onchange="saveStatus('card-gokseong', this.value, '곡성몰 (6인)')">
           <option value="모집중">🟢 모집중</option>
           <option value="마감">🔴 마감</option>
           <option value="재공고">🟠 재공고</option>
@@ -256,10 +264,10 @@
 
 
     <!-- PAGE 2: 순천 상권활성화 야시장 -->
-    <article class="recruit-card" id="card-suncheon">
+    <article class="recruit-card" id="card-suncheon" data-project="순천 야시장 (9인)">
       <div class="card-admin-ctrl">
         <span>상태 설정:</span>
-        <select class="form-input" style="width: 140px; padding: 4px 8px;" onchange="saveStatus('card-suncheon', this.value)">
+        <select class="form-input" style="width: 140px; padding: 4px 8px;" onchange="saveStatus('card-suncheon', this.value, '순천 야시장 (9인)')">
           <option value="모집중">🟢 모집중</option>
           <option value="마감">🔴 마감</option>
           <option value="재공고">🟠 재공고</option>
@@ -323,9 +331,7 @@
     <span class="secret-trigger" id="secretTrigger">© 2026 Influencer Recruitment Management Platform.</span>
   </footer>
 
-  <!-- ========================================================
-       모달 1: 지원서 제출 (숫자 전용 검증 & 자동 하이픈 탑재)
-       ======================================================== -->
+  <!-- 지원 접수 모달 -->
   <div id="applyModal" class="modal-backdrop">
     <div class="modal-box">
       <button class="btn-close" onclick="closeModal('applyModal')">&times;</button>
@@ -344,11 +350,11 @@
           <input type="text" id="app_name" class="form-input" required placeholder="홍길동">
         </div>
 
-        <!-- 연락처: 숫자만 입력 가능 + 자동 하이픈 + 모바일 숫자 패드 -->
+        <!-- 숫자 전용 + 자동 하이픈 -->
         <div class="form-row">
           <label>연락처 (숫자만 입력) *</label>
           <input type="tel" id="app_phone" class="form-input" required 
-                 placeholder="01012345678 (숫자만 입력 시 자동 변환)" 
+                 placeholder="01012345678 (숫자 입력 시 자동 하이픈)" 
                  inputmode="numeric" 
                  maxlength="13" 
                  oninput="formatPhoneNumber(this)">
@@ -359,7 +365,7 @@
           <input type="url" id="app_blog" class="form-input" required placeholder="https://blog.naver.com/id">
         </div>
 
-        <!-- 일 방문자 수: 오직 숫자만 입력 가능 + 모바일 숫자 패드 -->
+        <!-- 숫자 전용 -->
         <div class="form-row">
           <label>일 평균 방문자 수 (숫자만 입력) *</label>
           <input type="text" id="app_visitors" class="form-input" required 
@@ -379,6 +385,14 @@
         <div class="form-row">
           <label>기타 메모</label>
           <input type="text" id="app_memo" class="form-input" placeholder="전문 분야(푸드, 여행 등) 기재 가능">
+        </div>
+
+        <!-- 지자체 과업 필수 법적 동의 -->
+        <div class="consent-box">
+          <label class="consent-label">
+            <input type="checkbox" id="app_consent" required>
+            <span>[필수] 개인정보 수집·이용 및 콘텐츠 2차 저작물(언론 보도/공공 홍보) 활용에 동의합니다.</span>
+          </label>
         </div>
 
         <button type="submit" id="btnSubmitApp" class="btn-submit">지원서 제출하기</button>
@@ -445,15 +459,12 @@
   </div>
 
   <script>
-    // 연결된 구글 배포 Web App URL
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz_dyOv5DIA4Ja85VepeLpu1hwniikE-XsILhpbj1N8Gp5yRNFu63rQoGlzcnYWwhFK/exec";
+    // ★ 새로 발급받으신 최신 구글 Apps Script Web App URL 적용 완료
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-tT8O4Ha2awfRmpqMrUUmeU1Qpdztul3wIUP8URUoV_zrXW6RngDsi5Mc4WZ_GQrg/exec";
 
-    /* ========================================================
-       [핵심 개선] 연락처 & 방문자 수 숫자 전용 제어 함수
-       ======================================================== */
-    // 1. 연락처: 문자/특수문자 즉시 삭제 + 010-0000-0000 자동 하이픈
+    // 1. 전화번호 숫자만 입력 + 자동 하이픈 (010-0000-0000)
     function formatPhoneNumber(input) {
-      let val = input.value.replace(/[^0-9]/g, ''); // 숫자 외 문자 완전 제거
+      let val = input.value.replace(/[^0-9]/g, '');
       if (val.length > 11) val = val.substring(0, 11);
 
       if (val.length > 7) {
@@ -465,14 +476,12 @@
       }
     }
 
-    // 2. 방문자 수: 오직 숫자만 입력 (한글, 영문, 콤마 등 일체 차단)
+    // 2. 방문자 수 순수 아라비아 숫자만 입력
     function formatVisitorsOnly(input) {
       input.value = input.value.replace(/[^0-9]/g, '');
     }
 
-    /* ========================================================
-       페이지 로드 및 관리자 모드 제어
-       ======================================================== */
+    // 3. 페이지 로드 초기화
     window.addEventListener('DOMContentLoaded', async () => {
       loadSavedCustomCards();
 
@@ -492,7 +501,7 @@
       }
     });
 
-    // 카피라이트 5회 클릭 시 비밀 관리자 로그인
+    // 4. 비밀 관리자 로그인 진입로 (바닥글 5회 연속 클릭)
     let clickCount = 0;
     let clickTimer = null;
     document.getElementById('secretTrigger').addEventListener('click', () => {
@@ -505,7 +514,7 @@
       clickTimer = setTimeout(() => { clickCount = 0; }, 2000);
     });
 
-    // 구글 서버 비밀번호(4829) 대조 검증
+    // 5. 서버 비밀번호 검증 (4829)
     async function promptAdminLogin() {
       const pwd = prompt("관리자 비밀번호를 입력해 주세요:");
       if (!pwd) return;
@@ -536,15 +545,20 @@
       alert("관리자 모드에서 로그아웃되었습니다.");
     }
 
-    // 상태 저장 및 반영
-    async function saveStatus(cardId, newStatus) {
+    // 6. 공고 상태 저장 및 스프레드시트 탭 이름 실시간 변경 트리거
+    async function saveStatus(cardId, newStatus, projectName) {
       applyStatusToDOM(cardId, newStatus);
       try {
         await fetch(GOOGLE_SCRIPT_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: "update_status", cardId: cardId, status: newStatus })
+          body: JSON.stringify({ action: "update_status", cardId: cardId, status: newStatus, project: projectName })
         });
+        if (newStatus === "마감") {
+          alert(`[${projectName}] 공고가 마감되었습니다.\n구글 스프레드시트 탭 이름이 '${projectName} [완료]'로 자동 변경되었습니다.`);
+        } else {
+          alert(`[${projectName}] 공고가 '${newStatus}' 상태로 변경되었습니다.`);
+        }
       } catch (e) {
         console.error(e);
       }
@@ -583,7 +597,7 @@
       }
     }
 
-    // 신규 공고 등록
+    // 7. 고품질 신규 공고 등록
     function handleCreateNotice(e) {
       e.preventDefault();
 
@@ -642,11 +656,11 @@
       }
 
       const cardHTML = `
-        <article class="recruit-card" id="${d.id}">
+        <article class="recruit-card" id="${d.id}" data-project="${d.title}">
           <div class="card-admin-ctrl" style="${document.getElementById('adminBar').style.display === 'block' ? 'display:flex;' : 'display:none;'}">
             <div style="display:flex; align-items:center; gap:8px;">
               <span>상태 설정:</span>
-              <select class="form-input" style="width: 140px; padding: 4px 8px;" onchange="saveStatus('${d.id}', this.value)">
+              <select class="form-input" style="width: 140px; padding: 4px 8px;" onchange="saveStatus('${d.id}', this.value, '${d.title}')">
                 <option value="신규" selected>🔵 신규</option>
                 <option value="모집중">🟢 모집중</option>
                 <option value="마감">🔴 마감</option>
@@ -738,7 +752,7 @@
       alert("공고가 삭제되었습니다.");
     }
 
-    // 지원서 접수 제출 처리
+    // 8. 지원서 접수 전송
     async function handleApplySubmit(e) {
       e.preventDefault();
       const btn = document.getElementById('btnSubmitApp');
@@ -772,7 +786,7 @@
       }
     }
 
-    // 유틸리티
+    // 9. 필터 및 모달 유틸리티
     function filterCard(cardId) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       event.target.classList.add('active');
