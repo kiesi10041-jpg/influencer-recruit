@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>인플루언서 모집 요강 | 곡성몰 & 순천시 글로컬 야시장</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Pretendard Font & Custom CSS Styles -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  
+  <!-- FontAwesome Icons for Rich Visual Cues -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    * {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    }
+    
+    .badge-soft-emerald {
+      background-color: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+    .badge-soft-indigo {
+      background-color: #eef2ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+    }
+    .badge-soft-amber {
+      background-color: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    /* Print Specific Styles for Clean A4 Output */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background-color: #ffffff !important;
+        color: #111827 !important;
+        font-size: 12pt;
+      }
+      .page-card {
+        page-break-after: always;
+        break-after: page;
+        box-shadow: none !important;
+        border: 1px solid #e5e7eb !important;
+        margin-bottom: 0 !important;
+        padding: 24px !important;
+      }
+      .page-card:last-child {
+        page-break-after: auto;
+      }
+      .interactive-btn {
+        display: none !important;
+      }
+    }
+
+    /* Smooth Transitions */
+    .tab-active {
+      background-color: #ffffff;
+      color: #1e293b;
+      box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen antialiased flex flex-col justify-between">
+
+  <!-- Top Navigation & Actions Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Title & Branding -->
+      <div class="flex items-center space-x-3">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-tr from-emerald-600 to-indigo-600 flex items-center justify-center text-white font-bold text-sm shadow">
+          <i class="fa-solid fa-bullhorn"></i>
+        </span>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">2024 지자체 연계 인플루언서 서포터즈 모집 요강</h1>
+          <p class="text-xs text-slate-500">곡성군 농특산물 기획전 & 순천시 글로컬 야시장 취재</p>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2">
+        <button id="copyTxtBtn" class="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg border border-slate-300 transition-all flex items-center gap-1.5 shadow-sm">
+          <i class="fa-regular fa-copy text-slate-500"></i>
+          <span>공지 텍스트 복사</span>
+        </button>
+        <button id="printBtn" class="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg border border-slate-300 transition-all flex items-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-print text-slate-500"></i>
+          <span>인쇄 / PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Page Switcher Tabs -->
+    <div class="bg-slate-50 border-t border-slate-200 px-4">
+      <div class="max-w-5xl mx-auto flex items-center justify-center sm:justify-start gap-1 py-1.5">
+        <button id="tabGokseong" class="tab-btn tab-active px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>1P. 곡성몰 기획전 홍보 (6인)</span>
+        </button>
+        <button id="tabSuncheon" class="tab-btn text-slate-600 hover:text-slate-900 px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+          <span>2P. 순천 야시장 취재 (9인)</span>
+        </button>
+        <button id="tabAll" class="tab-btn text-slate-600 hover:text-slate-900 px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-2">
+          <i class="fa-solid fa-table-cells-large text-xs text-slate-400"></i>
+          <span>전체 모아보기 (A4 2P)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8 flex-1">
+
+    <!-- ================= PAGE 1: 곡성몰 인플루언서 모집 요강 ================= -->
+    <article id="pageGokseong" class="page-card bg-white rounded-2xl border border-slate-200 shadow-md p-6 sm:p-9 transition-all">
+      
+      <!-- Top Banner Header -->
+      <div class="relative overflow-hidden rounded-xl bg-gradient-to-br from-emerald-800 via-teal-900 to-slate-900 text-white p-6 sm:p-8 mb-8 shadow-inner">
+        <div class="relative z-10">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="px-2.5 py-1 text-xs font-bold rounded-full bg-emerald-500 text-emerald-950 uppercase tracking-wider">긴급 모집 · 6명</span>
+            <span class="px-2.5 py-1 text-xs font-medium rounded-full bg-white/10 text-emerald-100 border border-white/20">네이버 공식 인플루언서</span>
+            <span class="px-2.5 py-1 text-xs font-medium rounded-full bg-amber-400 text-amber-950 font-semibold animate-pulse">금주 수~목 즉시 발행 필수</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">곡성군 공식 쇼핑몰 「곡성몰」 기획전 홍보 서포터즈</h2>
+          <p class="text-sm sm:text-base text-emerald-100/90 font-normal">곡성몰 우수 농특산물 기획전 배정 상품 체험 리뷰 및 온라인 커머스 기획전 집중 홍보</p>
+        </div>
+        <!-- Decorative Icon Background -->
+        <div class="absolute -right-6 -bottom-6 text-white/5 text-9xl select-none pointer-events-none">
+          <i class="fa-solid fa-basket-shopping"></i>
+        </div>
+      </div>
+
+      <!-- Summary Spec Badges -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-center">
+          <span class="text-xs text-slate-500 font-medium flex items-center gap-1.5"><i class="fa-solid fa-users text-emerald-600"></i> 모집 인원</span>
+          <span class="text-lg font-bold text-slate-900 mt-1">총 6명 선발</span>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-center">
+          <span class="text-xs text-slate-500 font-medium flex items-center gap-1.5"><i class="fa-solid fa-chart-line text-emerald-600"></i> 자격 기준</span>
+          <span class="text-lg font-bold text-slate-900 mt-1">일 방문 1,500명+</span>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-center">
+          <span class="text-xs text-slate-500 font-medium flex items-center gap-1.5"><i class="fa-solid fa-calendar-check text-amber-600"></i> 발행 기한</span>
+          <span class="text-lg font-bold text-amber-700 mt-1">금주 수~목 限</span>
+        </div>
+        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-col justify-center">
+          <span class="text-xs text-emerald-700 font-medium flex items-center gap-1.5"><i class="fa-solid fa-won-sign text-emerald-600"></i> 제공 리워드</span>
+          <span class="text-lg font-extrabold text-emerald-900 mt-1">150,000원</span>
+        </div>
+      </div>
+
+      <!-- 01. 모집 자격 섹션 -->
+      <div class="mb-8">
+        <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-200">
+          <span class="w-6 h-6 rounded-md bg-emerald-600 text-white flex items-center justify-center text-xs font-bold">1</span>
+          <h3 class="text-base font-bold text-slate-900">지원 자격 (필수 충족)</h3>
+        </div>
+        <div class="bg-emerald-50/50 rounded-xl p-4 border border-emerald-100 space-y-2.5 text-sm">
+          <div class="flex items-start gap-2.5">
+            <i class="fa-solid fa-circle-check text-emerald-600 mt-0.5"></i>
+            <div>
+              <strong class="font-semibold text-slate-900">네이버 공식 인플루언서 등록 창작자</strong>
+              <p class="text-xs text-slate-600 mt-0.5">푸드, 리빙, 라이프, 비즈니스 등 쇼핑몰 제품 소개에 적합한 공식 인플루언서 홈 보유자</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i class="fa-solid fa-circle-check text-emerald-600 mt-0.5"></i>
+            <div>
+              <strong class="font-semibold text-slate-900">블로그 일간 방문자 수 1,500명 이상</strong>
+              <p class="text-xs text-slate-600 mt-0.5">최근 1주일 평균 일일 방문자 수 기준 (지원 시 통계 캡처 증빙 필수)</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i class="fa-solid fa-circle-exclamation text-amber-600 mt-0.5"></i>
+            <div>
+              <strong class="font-bold text-amber-900">금주 수요일 ~ 목요일 내 최종 발행 가능자 (필수 준수)</strong>
+              <p class="text-xs text-amber-800 mt-0.5">기획전 일정에 맞춰 빠른 원고 작성 및 컨펌 후 즉시 포스팅이 가능한 분만 지원 요망</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02. 진행 내용 및 구매 프로세스 -->
+      <div class="mb-8">
+        <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-200">
+          <span class="w-6 h-6 rounded-md bg-emerald-600 text-white flex items-center justify-center text-xs font-bold">2</span>
+          <h3 class="text-base font-bold text-slate-900">진행 내용 및 구매 프로세스 (무통장 입금 안내)</h3>
+        </div>
+        
+        <!-- Workflow Steps -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+          <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">STEP 1</span>
+            <h4 class="font-bold text-sm text-slate-900 mt-2">비용 선지급</h4>
+            <p class="text-xs text-slate-600 mt-1">자사에서 인플루언서 계좌로 배정 상품 구매비 전액 계좌이체 선지급</p>
+          </div>
+          <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">STEP 2</span>
+            <h4 class="font-bold text-sm text-slate-900 mt-2">곡성몰 직접 주문</h4>
+            <p class="text-xs text-slate-600 mt-1">곡성몰 접속 후 배정 제품을 <strong>'무통장 입금'</strong>으로 직접 주문서 작성</p>
+          </div>
+          <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">STEP 3</span>
+            <h4 class="font-bold text-sm text-slate-900 mt-2">체험 리뷰 발행</h4>
+            <p class="text-xs text-slate-600 mt-1">기획전 소개 + 제품 언박싱 & 시식/활용기 병행 포스팅 (수~목 발행)</p>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2 text-xs text-slate-700">
+          <div class="font-semibold text-slate-900 mb-1 flex items-center gap-1.5">
+            <i class="fa-solid fa-list-check text-emerald-600"></i> 포스팅 필수 포함 가이드:
+          </div>
+          <ul class="list-disc list-inside space-y-1 text-slate-600">
+            <li>곡성몰 공식 기획전 타이틀 안내 및 기획전 페이지 링크(URL) 필수 삽입</li>
+            <li>배정 상품 언박싱, 디테일 컷, 실제 시식/활용 모습 고화질 사진 15장 이상</li>
+            <li>생생한 상품 상태를 담은 짧은 영상(또는 모먼트/숏클립) 1건 이상 첨부</li>
+            <li>글 하단 배너 형태의 공정위 경제적 대가 표기 문구 필수 적용</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 03. 리워드 및 정산 안내 -->
+      <div class="mb-8">
+        <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-200">
+          <span class="w-6 h-6 rounded-md bg-emerald-600 text-white flex items-center justify-center text-xs font-bold">3</span>
+          <h3 class="text-base font-bold text-slate-900">리워드 혜택 및 세무 정산 가이드</h3>
+        </div>
+        <div class="bg-amber-50/70 rounded-xl p-4 border border-amber-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs text-amber-800 font-medium">원고료 리워드</span>
+              <div class="text-xl font-extrabold text-amber-950">150,000원 <span class="text-xs font-normal text-amber-800">(원천징수세 3.3% 공제 전) + 제품 전액 지원</span></div>
+            </div>
+            <span class="px-3 py-1 bg-amber-200/80 text-amber-900 text-xs font-bold rounded-lg">포스팅 검수 확인 후 5영업일 내 지급</span>
+          </div>
+
+          <!-- Business Registration Notice -->
+          <div class="p-3 bg-white/80 rounded-lg border border-amber-300/60 text-xs text-amber-900 flex items-start gap-2">
+            <i class="fa-solid fa-building-circle-check text-amber-700 mt-0.5"></i>
+            <div>
+              <strong class="font-bold">사업자등록 인플루언서 필수 체크:</strong>
+              <p class="mt-0.5 leading-relaxed">개인 3.3% 원천징수가 아닌 **사업자등록증(세금계산서 발행)**을 통한 정산이 필요하신 인플루언서는 선정 전 담당자에게 사업자 정보(사업자등록증, 통장사본)를 사전 안내해주셔야 처리가 가능합니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Application Action Button Box -->
+      <div class="interactive-btn pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 p-4 bg-slate-50 rounded-xl border border-slate-200">
+        <div class="text-xs text-slate-600 text-center sm:text-left">
+          <span class="font-bold text-slate-800">모집 기간:</span> 금주 조기 선착순 마감 예정 (선정 시 즉시 개별 연락)
+        </div>
+        <button onclick="openApplyModal('곡성몰 기획전 홍보 서포터즈 (6명)', '150,000원', '금주 수~목 즉시 포스팅')" class="w-full sm:w-auto px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold text-sm rounded-lg shadow-sm transition-all flex items-center justify-center gap-2">
+          <span>곡성몰 서포터즈 지원하기</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </div>
+
+    </article>
+
+
+    <!-- ================= PAGE 2: 순천시 글로컬 야시장 방문 취재 모집 요강 ================= -->
+    <article id="pageSuncheon" class="page-card bg-white rounded-2xl border border-slate-200 shadow-md p-6 sm:p-9 transition-all">
+      
+      <!-- Top Banner Header -->
+      <div class="relative overflow-hidden rounded-xl bg-gradient-to-br from-indigo-900 via-slate-900 to-purple-950 text-white p-6 sm:p-8 mb-8 shadow-inner">
+        <div class="relative z-10">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="px-2.5 py-1 text-xs font-bold rounded-full bg-indigo-400 text-indigo-950 uppercase tracking-wider">현장 방문형 · 9명</span>
+            <span class="px-2.5 py-1 text-xs font-medium rounded-full bg-white/10 text-indigo-100 border border-white/20">네이버 공식 인플루언서</span>
+            <span class="px-2.5 py-1 text-xs font-bold rounded-full bg-amber-400 text-amber-950">모집 마감: 9월 14일</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">2024 순천시 「글로컬 야시장」 현장 방문 취재 서포터즈</h2>
+          <p class="text-sm sm:text-base text-indigo-200/90 font-normal">오감만족 먹거리와 다채로운 체험 부스 현장을 직접 방문 취재하고 생생한 영상과 고화질 리뷰 발행</p>
+        </div>
+        <!-- Decorative Icon Background -->
+        <div class="absolute -right-6 -bottom-6 text-white/5 text-9xl select-none pointer-events-none">
+          <i class="fa-solid fa-moon"></i>
+        </div>
+      </div>
+
+      <!-- Summary Spec Badges -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-center">
+          <span class="text-xs text-slate-500 font-medium flex items-center gap-1.5"><i class="fa-solid fa-users text-indigo-600"></i> 모집 인원</span>
+          <span class="text-lg font-bold text-slate-900 mt-1">총 9명 선발</span>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-center">
+          <span class="text-xs text-slate-500 font-medium flex items-center gap-1.5"><i class="fa-solid fa-chart-line text-indigo-600"></i> 자격 기준</span>
+          <span class="text-lg font-bold text-slate-900 mt-1">일 방문 2,500명+</span>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-center">
+          <span class="text-xs text-slate-500 font-medium flex items-center gap-1.5"><i class="fa-solid fa-clock text-amber-600"></i> 행사 일시</span>
+          <span class="text-base font-bold text-slate-900 mt-1">9. 18.(수) 16~21시</span>
+        </div>
+        <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200 flex flex-col justify-center">
+          <span class="text-xs text-indigo-700 font-medium flex items-center gap-1.5"><i class="fa-solid fa-won-sign text-indigo-600"></i> 취재 원고료</span>
+          <span class="text-lg font-extrabold text-indigo-900 mt-1">200,000원</span>
+        </div>
+      </div>
+
+      <!-- Event & Recruitment Timeline Schedule Box -->
+      <div class="bg-indigo-50/60 rounded-xl p-4 border border-indigo-100 mb-8">
+        <div class="text-xs font-bold text-indigo-900 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+          <i class="fa-solid fa-timeline text-indigo-600"></i> 주요 일정 안내 (SCHEDULE)
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
+          <div class="p-2.5 bg-white rounded-lg border border-indigo-200/80">
+            <span class="text-slate-500">모집 마감</span>
+            <div class="font-bold text-rose-600 text-sm mt-0.5">9월 14일 (마감)</div>
+          </div>
+          <div class="p-2.5 bg-white rounded-lg border border-indigo-200/80">
+            <span class="text-slate-500">선정 발표</span>
+            <div class="font-bold text-slate-800 text-sm mt-0.5">9월 15일 (개별안내)</div>
+          </div>
+          <div class="p-2.5 bg-indigo-600 text-white rounded-lg shadow-sm">
+            <span class="text-indigo-200">현장 방문 행사</span>
+            <div class="font-bold text-sm mt-0.5">9. 18.(수) 16:00~21:00</div>
+          </div>
+          <div class="p-2.5 bg-white rounded-lg border border-indigo-200/80">
+            <span class="text-slate-500">포스팅 발행 마감</span>
+            <div class="font-bold text-slate-800 text-sm mt-0.5">방문 후 3일 이내</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 01. 모집 자격 섹션 -->
+      <div class="mb-8">
+        <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-200">
+          <span class="w-6 h-6 rounded-md bg-indigo-600 text-white flex items-center justify-center text-xs font-bold">1</span>
+          <h3 class="text-base font-bold text-slate-900">지원 자격 (필수 충족)</h3>
+        </div>
+        <div class="bg-indigo-50/40 rounded-xl p-4 border border-indigo-100 space-y-2.5 text-sm">
+          <div class="flex items-start gap-2.5">
+            <i class="fa-solid fa-circle-check text-indigo-600 mt-0.5"></i>
+            <div>
+              <strong class="font-semibold text-slate-900">네이버 공식 인플루언서 등록 창작자</strong>
+              <p class="text-xs text-slate-600 mt-0.5">여행, 맛집, 축제, 로컬 라이프스타일 카테고리 우대</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i class="fa-solid fa-circle-check text-indigo-600 mt-0.5"></i>
+            <div>
+              <strong class="font-semibold text-slate-900">블로그 일간 방문자 수 2,500명 이상</strong>
+              <p class="text-xs text-slate-600 mt-0.5">최근 1주일 평균 일일 방문자 수 기준 증빙 필수</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i class="fa-solid fa-location-dot text-indigo-600 mt-0.5"></i>
+            <div>
+              <strong class="font-semibold text-slate-900">9월 18일(수) 행사 당일 실제 현장 방문 및 촬영 가능자</strong>
+              <p class="text-xs text-slate-600 mt-0.5">운영 시간(16:00 ~ 21:00) 내 직접 방문하여 먹거리, 부스, 공연 등 현장 취재 수행</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02. 진행 내용 및 촬영 가이드 -->
+      <div class="mb-8">
+        <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-200">
+          <span class="w-6 h-6 rounded-md bg-indigo-600 text-white flex items-center justify-center text-xs font-bold">2</span>
+          <h3 class="text-base font-bold text-slate-900">진행 내용 및 취재 가이드</h3>
+        </div>
+
+        <div class="space-y-3 text-xs sm:text-sm">
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+            <h4 class="font-bold text-slate-900 mb-2 flex items-center gap-1.5">
+              <i class="fa-solid fa-camera-retro text-indigo-600"></i> 필수 취재 및 콘텐츠 구성 요소
+            </h4>
+            <ul class="space-y-1.5 text-slate-600 text-xs">
+              <li class="flex items-start gap-2">
+                <span class="text-indigo-600 font-bold">•</span>
+                <span><strong>행사 내 여러 요인 및 부스 소개형:</strong> 다양한 부스(야시장 특화 먹거리, 체험 부스, 프리마켓 등)와 행사장 전경을 다채롭게 소개하는 정보성 리뷰 작성</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-indigo-600 font-bold">•</span>
+                <span><strong>행사 구역별 다양한 고화질 컷 (20장 이상):</strong> 입구, 안내소, 주요 부스, 방문객 호응 모습, 야간 조명 전경 등</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-indigo-600 font-bold">•</span>
+                <span><strong>현장 분위기를 담은 영상 1건 필수:</strong> 고화질(FHD 이상) 15초 이상의 생생한 현장 영상 또는 네이버 클립(숏폼) 필수 첨부</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 2차 저작물 활용 동의 강조 박스 -->
+          <div class="p-4 bg-rose-50/70 rounded-xl border border-rose-200 text-xs text-rose-900">
+            <div class="font-bold text-rose-800 flex items-center gap-1.5 mb-1 text-sm">
+              <i class="fa-solid fa-shield-halved text-rose-600"></i> [필수 동의] 콘텐츠 및 원본 사진·영상 2차 활용 안내
+            </div>
+            <p class="leading-relaxed text-rose-800">
+              취재를 통해 촬영된 사진 및 영상 원본은 **순천시 공식 시정 홍보 자료, 언론 보도 배포 자료, 온·오프라인 공공 홍보물**로 2차 가공 및 활용될 수 있으며, 서포터즈 지원 시 이에 사전 동의한 것으로 간주합니다.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03. 리워드 및 정산 안내 -->
+      <div class="mb-8">
+        <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-200">
+          <span class="w-6 h-6 rounded-md bg-indigo-600 text-white flex items-center justify-center text-xs font-bold">3</span>
+          <h3 class="text-base font-bold text-slate-900">리워드 혜택 및 정산 안내</h3>
+        </div>
+        <div class="bg-indigo-50/70 rounded-xl p-4 border border-indigo-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs text-indigo-800 font-medium">현장 방문 취재비</span>
+              <div class="text-xl font-extrabold text-indigo-950">200,000원 <span class="text-xs font-normal text-indigo-800">(원천징수세 3.3% 공제 전)</span></div>
+            </div>
+            <span class="px-3 py-1 bg-indigo-200/80 text-indigo-900 text-xs font-bold rounded-lg">포스팅 최종 발행 확인 후 지급</span>
+          </div>
+
+          <!-- Business Notice -->
+          <div class="p-3 bg-white/80 rounded-lg border border-indigo-300/60 text-xs text-indigo-900 flex items-start gap-2">
+            <i class="fa-solid fa-circle-info text-indigo-700 mt-0.5"></i>
+            <div>
+              <strong class="font-bold">사업자등록 인플루언서 사전 안내:</strong>
+              <p class="mt-0.5 leading-relaxed">사업자 세금계산서 발행 대상자는 지원 시 또는 선정 직후 담당자에게 사전 공유해주시기 바랍니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Application Action Button Box -->
+      <div class="interactive-btn pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 p-4 bg-slate-50 rounded-xl border border-slate-200">
+        <div class="text-xs text-slate-600 text-center sm:text-left">
+          <span class="font-bold text-slate-800">모집 기한:</span> 9월 14일 23:59 접수 마감 | 9월 15일 개별 합격 발표
+        </div>
+        <button onclick="openApplyModal('순천시 글로컬 야시장 현장 취재 (9명)', '200,000원', '9월 18일(수) 16:00~21:00 현장 방문')" class="w-full sm:w-auto px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-bold text-sm rounded-lg shadow-sm transition-all flex items-center justify-center gap-2">
+          <span>순천 야시장 취재 지원하기</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </div>
+
+    </article>
+
+  </main>
+
+  <!-- Application Modal (지원서 접수 팝업) -->
+  <div id="applyModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 relative animate-in fade-in zoom-in duration-150">
+      <!-- Close Button -->
+      <button onclick="closeApplyModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 w-8 h-8 rounded-full flex items-center justify-center hover:bg-slate-100 transition-all">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <div class="mb-5">
+        <span id="modalTargetBadge" class="px-2.5 py-1 text-xs font-bold rounded-md bg-emerald-100 text-emerald-800">프로젝트명</span>
+        <h3 class="text-lg font-bold text-slate-900 mt-2">인플루언서 서포터즈 지원 신청</h3>
+        <p class="text-xs text-slate-500 mt-1">리워드: <strong id="modalReward" class="text-slate-800"></strong> · 일정: <span id="modalSchedule"></span></p>
+      </div>
+
+      <form id="applyForm" onsubmit="handleApplySubmit(event)" class="space-y-3.5 text-xs sm:text-sm">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">성함 / 닉네임 <span class="text-rose-500">*</span></label>
+          <input type="text" required placeholder="예: 홍길동 (블로그 닉네임)" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-800 text-xs sm:text-sm">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">연락처 (휴대폰 번호) <span class="text-rose-500">*</span></label>
+          <input type="tel" required placeholder="010-0000-0000" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-800 text-xs sm:text-sm">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">네이버 인플루언서 홈 URL <span class="text-rose-500">*</span></label>
+          <input type="url" required placeholder="https://in.naver.com/..." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-800 text-xs sm:text-sm">
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">최근 일 평균 방문자 수 <span class="text-rose-500">*</span></label>
+            <input type="number" required placeholder="예: 2800" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-800 text-xs sm:text-sm">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">정산 구분 <span class="text-rose-500">*</span></label>
+            <select class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-800 text-xs sm:text-sm bg-white">
+              <option value="personal">개인 (3.3% 원천징수)</option>
+              <option value="business">사업자 (세금계산서 발행)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+          <label class="flex items-start gap-2 cursor-pointer">
+            <input type="checkbox" required class="mt-0.5 rounded border-slate-300 text-slate-900 focus:ring-slate-800">
+            <span class="text-xs text-slate-600">
+              모집 요강에 명시된 필수 조건(포스팅 기한 준수, 사진·영상 2차 저작권 공공 활용 동의 등)을 확인하였으며 이에 동의합니다.
+            </span>
+          </label>
+        </div>
+
+        <div class="pt-2 flex gap-2">
+          <button type="button" onclick="closeApplyModal()" class="w-1/2 py-2.5 rounded-lg border border-slate-300 font-semibold text-slate-700 hover:bg-slate-50 text-xs sm:text-sm">
+            취소
+          </button>
+          <button type="submit" class="w-1/2 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm shadow">
+            지원서 제출하기
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Message -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium shadow-lg transition-all duration-300 opacity-0 pointer-events-none flex items-center gap-2">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toastMsg">알림 메시지</span>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500 no-print">
+    <div class="max-w-5xl mx-auto px-4">
+      <p>© 2024 지자체 로컬 마케팅 서포터즈 운영사무국. All rights reserved.</p>
+      <p class="mt-1">문의: 운영사무국 담당자 직통 연락처 또는 지정 접수처</p>
+    </div>
+  </footer>
+
+  <!-- Script Logic -->
+  <script>
+    const tabGokseong = document.getElementById('tabGokseong');
+    const tabSuncheon = document.getElementById('tabSuncheon');
+    const tabAll = document.getElementById('tabAll');
+    
+    const pageGokseong = document.getElementById('pageGokseong');
+    const pageSuncheon = document.getElementById('pageSuncheon');
+
+    function setActiveTab(activeBtn) {
+      [tabGokseong, tabSuncheon, tabAll].forEach(btn => {
+        btn.classList.remove('tab-active');
+        btn.classList.add('text-slate-600');
+      });
+      activeBtn.classList.add('tab-active');
+      activeBtn.classList.remove('text-slate-600');
+    }
+
+    tabGokseong.addEventListener('click', () => {
+      setActiveTab(tabGokseong);
+      pageGokseong.classList.remove('hidden');
+      pageSuncheon.classList.add('hidden');
+    });
+
+    tabSuncheon.addEventListener('click', () => {
+      setActiveTab(tabSuncheon);
+      pageGokseong.classList.add('hidden');
+      pageSuncheon.classList.remove('hidden');
+    });
+
+    tabAll.addEventListener('click', () => {
+      setActiveTab(tabAll);
+      pageGokseong.classList.remove('hidden');
+      pageSuncheon.classList.remove('hidden');
+    });
+
+    /* Print action */
+    document.getElementById('printBtn').addEventListener('click', () => {
+      // Show all pages prior to printing
+      pageGokseong.classList.remove('hidden');
+      pageSuncheon.classList.remove('hidden');
+      window.print();
+    });
+
+    // Copy Text for KakaoTalk / Community Notice
+    document.getElementById('copyTxtBtn').addEventListener('click', () => {
+      const summaryText = `[인플루언서 서포터즈 긴급 모집 안내]
+
+■ 1. 곡성군 「곡성몰」 기획전 홍보 (6명)
+- 자격: 네이버 공식 인플루언서 (일 방문 1,500명 이상)
+- 필수: 금주 수~목 즉시 포스팅 발행 가능자
+- 내용: 곡성몰 기획전 및 배정 제품 홍보 (자사 비용 선지급 후 무통장 입금 주문)
+- 리워드: 150,000원 (3.3% 공제 전) *사업자 세금계산서 사전 협의
+
+■ 2. 순천시 「글로컬 야시장」 현장 방문 취재 (9명)
+- 행사 일시: 9월 18일(수) 16:00 ~ 21:00
+- 모집 마감: 9월 14일 마감 (9월 15일 발표)
+- 자격: 네이버 공식 인플루언서 (일 방문 2,500명 이상)
+- 내용: 야시장 현장 방문 취재, 구역/부스별 고화질 컷 + 영상 1건 필수
+* 순천시 시정 기사 및 홍보자료 2차 활용 동의 필수
+- 리워드: 200,000원 (3.3% 공제 전) *사업자 세금계산서 사전 협의`;
+
+      // Fallback copy using textarea
+      const tempArea = document.createElement('textarea');
+      tempArea.value = summaryText;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('모집 요강 요약 텍스트가 클립보드에 복사되었습니다.');
+      } catch (err) {
+        showToast('복사에 실패했습니다. 권한을 확인해주세요.');
+      }
+      document.body.removeChild(tempArea);
+    });
+
+    // Toast Function
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      toastMsg.textContent = message;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 3000);
+    }
+
+    // Modal Control Functions
+    const applyModal = document.getElementById('applyModal');
+    const modalTargetBadge = document.getElementById('modalTargetBadge');
+    const modalReward = document.getElementById('modalReward');
+    const modalSchedule = document.getElementById('modalSchedule');
+    const applyForm = document.getElementById('applyForm');
+
+    function openApplyModal(title, reward, schedule) {
+      modalTargetBadge.textContent = title;
+      modalReward.textContent = reward;
+      modalSchedule.textContent = schedule;
+      
+      if (title.includes('곡성몰')) {
+        modalTargetBadge.className = 'px-2.5 py-1 text-xs font-bold rounded-md bg-emerald-100 text-emerald-800';
+      } else {
+        modalTargetBadge.className = 'px-2.5 py-1 text-xs font-bold rounded-md bg-indigo-100 text-indigo-800';
+      }
+
+      applyModal.classList.remove('hidden');
+      applyModal.classList.add('flex');
+    }
+
+    function closeApplyModal() {
+      applyModal.classList.add('hidden');
+      applyModal.classList.remove('flex');
+      applyForm.reset();
+    }
+
+    function handleApplySubmit(e) {
+      e.preventDefault();
+      closeApplyModal();
+      showToast('지원서가 성공적으로 접수되었습니다. 개별 연락드리겠습니다.');
+    }
+
+    // Close on outside click
+    applyModal.addEventListener('click', (e) => {
+      if (e.target === applyModal) {
+        closeApplyModal();
+      }
+    });
+  </script>
+</body>
+</html>
