@@ -40,5 +40,7 @@ async function review(id){const a=apps.find(x=>x.id===id);if(!a)return;const url
 function exportCSV(){if(!admin)return;const cols=['campaign_id','name','phone','channel','sns_url','status','proof_url','review_status','review_note','created_at'];const cell=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};const list=apps.filter(a=>!$('campaignFilter').value||a.campaign_id===$('campaignFilter').value);const blob=new Blob(['\ufeff'+cols.join(',')+'\r\n'+list.map(a=>cols.map(k=>cell(a[k])).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='체험단_신청_검수_목록.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 $('mode').innerHTML=live?'':'<div class="notice">로컬 미리보기 모드 · 공고와 대표 이미지 편집은 현재 브라우저에만 저장됩니다. 실제 신청 접수, 증빙 이미지 공유, 관리자 인증은 Supabase 연결 후 이용할 수 있습니다.</div>';
 $('homeBtn').onclick=()=>show('public');$('mineBtn').onclick=()=>show('mine');$('adminBtn').onclick=()=>{if(!admin){login();return}show('admin')};$('authBtn').onclick=async()=>{if(user){await db.auth.signOut();await refresh();show('public')}else login()};$('close').onclick=closeModal;$('newCampaign').onclick=()=>campaignForm();$('refresh').onclick=()=>refresh().catch(e=>alertMsg(e.message,true));$('campaignFilter').onchange=renderApps;$('csv').onclick=exportCSV;$('search').oninput=render;$('only').onclick=()=>{only=!only;$('only').classList.toggle('active',only);render()};document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()});
-refresh().then(()=>{if(location.hash==='#admin'&&admin)show('admin')}).catch(e=>alertMsg(e.message,true));
-</script></body></html>
+
+</script>
+<script src="v2.js"></script>
+</body></html>
