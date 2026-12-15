@@ -41,7 +41,7 @@ create policy exp_staff_campaign_update on public.experience_campaigns for updat
 drop policy experience_own_app on public.experience_applications;
 create policy exp_app_read on public.experience_applications for select to authenticated using(user_id=(select auth.uid()) or public.experience_role() in ('admin','operator','reviewer'));
 drop policy experience_apply on public.experience_applications;
-create policy exp_app_insert on public.experience_applications for insert to authenticated with check(status='접수' and review_status='미제출' and ((user_id=(select auth.uid()) and exists(select 1 from public.experience_campaigns c where c.id=campaign_id and c.status='모집중' and c.deadline >= (now() at time zone 'Asia/Seoul')::date and (c.start_date is null or c.start_date <= (now() at time zone 'Asia/Seoul')::date))) or (user_id is null and public.experience_role() in ('admin','operator'))));
+create policy exp_app_insert on public.experience_applications for insert to authenticated with check(status='접수' and review_status='미제출' and consented_at<=now() and ((user_id=(select auth.uid()) and exists(select 1 from public.experience_campaigns c where c.id=campaign_id and c.status='모집중' and (c.channel_requirement='전체' or c.channel_requirement=channel) and c.deadline >= (now() at time zone 'Asia/Seoul')::date and (c.start_date is null or c.start_date <= (now() at time zone 'Asia/Seoul')::date))) or (user_id is null and public.experience_role() in ('admin','operator'))));
 drop policy experience_admin_review on public.experience_applications;
 create policy exp_staff_update on public.experience_applications for update to authenticated using(public.experience_role() in ('admin','operator','reviewer')) with check(public.experience_role() in ('admin','operator','reviewer'));
 grant update(visit_at,attendance) on public.experience_applications to authenticated;
@@ -110,6 +110,25 @@ grant execute on function experience_private.submit_v2(uuid,text[],text[]) to au
 create function public.experience_submit_v2(p_id uuid,p_urls text[],p_paths text[]) returns void language sql security invoker set search_path='' as $$ select experience_private.submit_v2(p_id,p_urls,p_paths); $$;
 revoke all on function public.experience_submit_v2(uuid,text[],text[]) from public,anon,authenticated;
 grant execute on function public.experience_submit_v2(uuid,text[],text[]) to authenticated;
+
+-- Staff may submit documented evidence on behalf of externally recruited participants.
+create policy exp_staff_evidence_insert on storage.objects for insert to authenticated with check(bucket_id='experience-evidence' and public.experience_role() in ('admin','reviewer') and (storage.foldername(name))[1]=(select auth.uid())::text);
+create function experience_private.external_proof(p_id uuid,p_urls text[],p_paths text[]) returns void language plpgsql security definer set search_path='' as $
+declare a public.experience_applications%rowtype; v text; u uuid:=auth.uid();
+begin
+ if u is null or public.experience_role() not in ('admin','reviewer') or coalesce(cardinality(p_urls),0) not between 1 and 10 or coalesce(cardinality(p_paths),0) not between 1 and 5 then raise exception 'Not authorized or invalid submission'; end if;
+ select * into a from public.experience_applications where id=p_id and user_id is null and status='선정' and attendance='체험완료' and review_status in ('미제출','보완요청') for update;
+ if not found then raise exception 'External participant not ready'; end if;
+ foreach v in array p_urls loop if v is null or v !~ '^https?://' or char_length(v)>2048 then raise exception 'Invalid URL'; end if; end loop;
+ foreach v in array p_paths loop if v is null or split_part(v,'/',1)<>u::text or not exists(select 1 from storage.objects where bucket_id='experience-evidence' and name=v) then raise exception 'Invalid image'; end if; end loop;
+ update public.experience_applications set proof_urls=p_urls,proof_url=p_urls[1],proof_paths=p_paths,review_status='검수대기',review_note='',submitted_at=now() where id=p_id;
+end $;
+revoke all on function experience_private.external_proof(uuid,text[],text[]) from public,anon,authenticated;
+grant execute on function experience_private.external_proof(uuid,text[],text[]) to authenticated;
+create function public.experience_external_proof(p_id uuid,p_urls text[],p_paths text[]) returns void language sql security invoker set search_path='' as $ select experience_private.external_proof(p_id,p_urls,p_paths); $;
+revoke all on function public.experience_external_proof(uuid,text[],text[]) from public,anon,authenticated;
+grant execute on function public.experience_external_proof(uuid,text[],text[]) to authenticated;
+
 commit;
 -- Role assignment: use Authentication user UUID, from SQL Editor only.
 -- update auth.users set raw_app_meta_data=coalesce(raw_app_meta_data,'{}'::jsonb)||'{"experience_role":"operator"}'::jsonb where id='USER_UUID';
