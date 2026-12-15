@@ -1,7 +1,6 @@
-// Public browser configuration only. Never paste service_role/secret keys or passwords.
-// Set both values after initializing a dedicated Supabase project.
+// Browser-safe Supabase publishable key. Never insert secret/service_role keys.
 window.EXPERIENCE_CONFIG = {
-  url: "",
-  key: "",
-  privacyNotice: "" // Set approved privacy notice (controller, purpose, items, retention, refusal rights) before accepting applications.
+  "url": "https://jnpxyvjhvxknfetoiwjh.supabase.co",
+  "key": "sb_publishable_qjPyE6lq6_nZkT9PnvThLw_KHg-zkVT",
+  "privacyNotice": ""
 };
