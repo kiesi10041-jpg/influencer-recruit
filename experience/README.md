@@ -30,3 +30,10 @@ index.html을 HTTP 서버 또는 GitHub Pages에서 엽니다. DB 미연결 시 
 - JSON 백업은 DB 레코드 내보내기이며 이미지 원본 전체 백업/복원이나 자동 보존기한 관리가 아닙니다. Supabase 백업, 파일 정리·삭제 요청 절차를 운영자가 별도로 마련해야 합니다.
 - 관리자 계정 생성 및 역할 변경은 Supabase 관리자에서 수행합니다. 개인정보 최소수집·보존기한·삭제 절차 및 운영자 접근 통제 필요.
 - 자동 SNS 게시물 검수, 정산/지원금 기능 없음.
+
+## V3 — KOC CREATOR
+- V3 UI: index.html loads v3.css and v3.js. Campaign posters populate the banner and 6/4/2-column grids; no fabricated campaign data or public applicant counts. Banner pagination is manual.
+- Existing installation: upgrade-v3.sql then upgrade-v3-channels.sql. These have been applied to the dedicated experience-recruit project. Public browser config points to that project.
+- Creator directory: separate opt-in registration, multiple SNS channels, region, portfolio, filming areas, creator search and CSV. Optional bank/holder/account number stored in separate RLS-protected table; only owner and admin read. Not included in directory CSV. No resident registration numbers. No payment/settlement workflow.
+- Before collection: admin sets three real consent notices in platform settings. Blank notices block registration/application on server. Admin must be provisioned and role set in Supabase; operational retention/deletion and account encryption/access auditing require separate review. Existing application records follow separate retention policy.
+- If server config or CDN unavailable, V3 locks admin/data collection rather than silently using preview data. No real browser/device integration test yet; verify 360/390/768/1280px, authenticated flows, image upload, and cross-user RLS before launch.
