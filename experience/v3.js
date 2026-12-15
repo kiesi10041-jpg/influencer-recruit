@@ -2,7 +2,7 @@
 'use strict';
 const channels3=['네이버 블로그','인스타그램','유튜브','틱톡','기타'];
 let creator=null,heroIndex=0,adminTab='dashboard',creatorRows=[],creatorLoaded=false,navMode='전체',heroSignature='';
-const defaultName='KOC CREATOR';
+const defaultName='로컬메이트';
 const hbtn=(id,t,cls='')=>btn(id,t,cls);
 function noticeText(v){return '<div class="consentText">'+esc(v||'관리자가 개인정보 수집·이용 안내를 설정하기 전에는 등록할 수 없습니다.')+'</div>'}
 function requireLogin(){if(!live){alertMsg('서버 연결이 확인되지 않았습니다.',true);return false}if(!user){login();return false}return true}
@@ -66,8 +66,9 @@ const oldAdminRender=renderAdmin;
 renderAdmin=function(){oldAdminRender();if(!admin)return;const ts=[['dashboard','대시보드'],['campaigns','캠페인 관리'],['applications','신청·활동·검수']];if(canOperate())ts.push(['creators','인플루언서 DB']);$('adminTabs').innerHTML=ts.map(([k,t])=>'<button data-admintab="'+k+'" class="'+(adminTab===k?'active':'')+'">'+t+'</button>').join('');document.querySelectorAll('[data-admintab]').forEach(b=>b.onclick=handle(async()=>{adminTab=b.dataset.admintab;renderAdmin();if(adminTab==='creators')await loadCreators()}));$('stats').hidden=adminTab!=='dashboard';$('campaignPanel').hidden=!['dashboard','campaigns'].includes(adminTab);$('applicationPanel').hidden=!['dashboard','applications'].includes(adminTab);$('creatorPanel').hidden=adminTab!=='creators'||!canOperate();if(adminTab==='creators'&&creatorLoaded)renderCreators()};
 const oldSettingsForm=settingsForm;
 settingsForm=function(){oldSettingsForm();if(!$('settingsForm'))return;const f=$('settingsForm');f.insertAdjacentHTML('afterbegin','<h3>개인정보 안내 설정</h3><p class="muted">운영 주체, 목적, 수집 항목, 보존기간, 거부권 및 불이익 등을 실제 정책에 맞게 확정하세요. 공란이면 수집이 차단됩니다.</p>'+area('creator_notice','인플루언서 인력풀 동의 안내',settings.creator_notice)+area('account_notice','선택 계좌정보 동의 안내',settings.account_notice)+area('application_notice','캠페인 신청 동의 안내',settings.application_notice));formHandler('settingsForm',async d=>{const row={};for(const k of ['platform_name','banner_title','notice','popup','creator_notice','account_notice','application_notice'])row[k]=String(d.get(k)||'');row.logo_url=settings.logo_url||'';row.banner_url=settings.banner_url||'';for(const [n,k] of [['logo','logo_url'],['banner','banner_url']])if(d.get(n)?.size)row[k]=await posterUpload(d.get(n));if(live)checked(await db.from('experience_settings').update(row).eq('id',1));else write('settings',[row]);closeModal();await refresh();alertMsg('설정이 저장되었습니다.')})};
+// V5 initializes the extended layout.
 setupLayout();bind('settingsBtn',settingsForm);
 const previousShow=show;show=function(v){previousShow(v);document.querySelector('.mainNav').hidden=v==='admin';closeMenu()};
 if(!live){admin=false;role='member';$('adminBtn').hidden=true;$('mode').innerHTML='<div class="notice">서버 연결 설정 또는 외부 라이브러리 로딩에 문제가 있습니다. 안전을 위해 개인정보 등록 및 관리자 기능을 잠갔습니다.</div>'}
 if(live){$('mode').innerHTML='';$('adminBtn').textContent='관리자';}
-refresh().then(()=>{if(!live){admin=false;role='member';$('adminBtn').hidden=true;show('public');return}if(location.hash==='#admin'){if(admin)show('admin');else login()}else if(settings.popup&&!sessionStorage.getItem('exp_popup_seen')){sessionStorage.setItem('exp_popup_seen','1');openModal('공지사항','<div class="pre">'+esc(settings.popup)+'</div>')}}).catch(e=>{admin=false;role='member';user=null;creator=null;creatorRows=[];campaigns=[];apps=[];$('adminBtn').hidden=true;show('public');$('mode').innerHTML='<div class="notice">서버 연결 확인 실패 · 개인정보 등록 및 관리자 작업을 중단하고 새로고침해 주세요.</div>';alertMsg(e.message,true)});
+// Startup is handled by v5.js.
